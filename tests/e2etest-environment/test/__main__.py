@@ -15,11 +15,13 @@ read the same thing.
     up test run tests/e2etest-environment --e2e
 
 The environment is how a value reaches a test module - manifest generation runs in a
-container and only UP_-prefixed variables are forwarded into it. Every read below fails loudly
-on an unset variable rather than generating a manifest with an empty credential in it.
+container and only UP_-prefixed variables are forwarded into it. Without UP_API_TOKEN this
+module emits no test; with it, every other required read fails loudly on an unset variable
+rather than generating a manifest with an empty credential in it.
 """
 
 import os
+import sys
 
 import yaml
 from models.io.k8s.apimachinery.pkg.apis.meta import v1 as k8s
@@ -34,8 +36,17 @@ def must_env(name: str) -> str:
     return value
 
 
-# Credentials must be present or the run is pointless, so these assert.
-TOKEN = must_env("UP_API_TOKEN")
+# `up test run tests/*` generates every test it matches, this one included, before it skips
+# the E2ETests of a run without --e2e. The composition-tests workflow runs exactly that, with
+# no credentials, so no token means emit no test rather than fail. e2e.yaml checks that its
+# credentials are set before it runs anything.
+TOKEN = os.environ.get("UP_API_TOKEN")
+if not TOKEN:
+    print("skipping: UP_API_TOKEN is not set", file=sys.stderr)
+    print(yaml.dump({"items": []}))
+    raise SystemExit(0)
+
+# With a token, the run is meant to be real, so the rest must be present too.
 ORG = must_env("UP_ORG")
 GROUP = must_env("UP_GROUP")
 
