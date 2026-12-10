@@ -545,8 +545,9 @@ out as plain text files.
 
 > `up test run` generates manifests for every directory it matches, even ones it will not
 > execute, so `tests/e2etest-environment` has to generate without credentials too: without
-> `UP_API_TOKEN` it emits no test. With `--e2e` and no token that means "No test files found";
-> CI's e2e workflow fails before that if its credentials are not set.
+> `UP_API_TOKEN` it emits no test. With `--e2e` and no token nothing runs: 0 tests, exit 0
+> ("No test files found" when only e2e directories match). CI's e2e workflow fails before that
+> if its credentials are not set.
 
 The e2e suite reads `UP_API_TOKEN`, `UP_ORG` and `UP_GROUP` — the names
 `.github/workflows/e2e.yaml` exports. With a token set it asserts on the other two, so a missing
