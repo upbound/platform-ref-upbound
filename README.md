@@ -512,7 +512,7 @@ The composition functions and the tests are Python, on the
 
 ```bash
 up project build                   # also generates the Python models under .up/python
-up test run "tests/test-*"         # composition tests
+up test run "tests/*"              # composition tests (e2e tests are generated but not run)
 up test run "tests/*" --e2e        # end-to-end, against a real control plane
 ```
 
@@ -543,15 +543,16 @@ out as plain text files.
 > mounts the same pip-cache Docker volume, and on a fresh runner concurrent builds race creating
 > its directories.
 
-> The composition glob is `tests/test-*`, not `tests/*`. `up test run` generates manifests for
-> every directory it matches, even ones it will not execute, and `tests/e2etest-environment`
-> deliberately fails generation when its variables are unset — better than provisioning a
-> control plane and only then discovering an empty credential.
+> `up test run` generates manifests for every directory it matches, even ones it will not
+> execute, so `tests/e2etest-environment` has to generate without credentials too: without
+> `UP_API_TOKEN` it emits no test. With `--e2e` and no token nothing runs: 0 tests, exit 0
+> ("No test files found" when only e2e directories match). CI's e2e workflow fails before that
+> if its credentials are not set.
 
 The e2e suite reads `UP_API_TOKEN`, `UP_ORG` and `UP_GROUP` — the names
-`.github/workflows/e2e.yaml` exports — and asserts on all three, so a missing credential fails
-at generation rather than after a control plane has been provisioned. `UP_SPACE` is optional
-and defaults to the space the workflow switches to; the Spaces API host is derived from it.
+`.github/workflows/e2e.yaml` exports. With a token set it asserts on the other two, so a missing
+one fails at generation rather than after a control plane has been provisioned. `UP_SPACE` is
+optional and defaults to the space the workflow switches to; the Spaces API host is derived from it.
 
 It also expects the group `${UP_GROUP}-default-e2e` and an `ObjectRoleBinding` granting the CI robot's
 team admin on it to exist already, and runs with `createGroup: false` — CI authenticates as a
