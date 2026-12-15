@@ -9,8 +9,8 @@ readme = "README.md"
 requires-python = ">=3.11,<3.14"
 version = "0.0.0"
 dependencies = [
-  "pydantic==2.12.4",
-  "pyyaml==6.0.2",
+  "pydantic==2.14.4",
+  "pyyaml==6.0.4",
   "crossplane-models @ file:./../../.up/python",
 ]
 
