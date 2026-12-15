@@ -10,9 +10,9 @@ requires-python = ">=3.11,<3.14"
 license = "Apache-2.0"
 dependencies = [
   "crossplane-function-sdk-python==0.15.1",
-  "click==8.3.2",
+  "click==8.5.1",
   "grpcio==1.84.0",
-  "pyyaml==6.0.2",
+  "pyyaml==6.0.4",
   "crossplane-models @ file:./../../.up/python",
 ]
 dynamic = ["version"]
