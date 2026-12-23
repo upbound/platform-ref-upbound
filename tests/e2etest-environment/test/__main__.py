@@ -162,7 +162,7 @@ test = e2etest.E2ETest(
             # Pinned: v2 is required for the namespaced XRDs, and Stable can still
             # resolve to the v1 line.
             autoUpgrade=e2etest.AutoUpgrade(channel="None"),
-            version="2.4.1-up.1",
+            version="2.5.0-up.2",
         ),
         defaultConditions=["Ready"],
         # Applied before the package installs. Both providers are declared here rather
