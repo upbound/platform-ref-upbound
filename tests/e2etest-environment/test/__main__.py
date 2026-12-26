@@ -180,12 +180,12 @@ test = e2etest.E2ETest(
             runtime_config("disable-server-side-apply", "ENABLE_SERVER_SIDE_APPLY", "false"),
             provider(
                 "upbound-provider-upbound",
-                "xpkg.upbound.io/upbound/provider-upbound:v1.1.1",
+                "xpkg.upbound.io/upbound/provider-upbound:v1.1.6",
                 "enable-management-policies",
             ),
             provider(
                 "upbound-provider-kubernetes",
-                "xpkg.upbound.io/upbound/provider-kubernetes:v1.3.3",
+                "xpkg.upbound.io/upbound/provider-kubernetes:v1.5.0",
                 "disable-server-side-apply",
             ),
         ],
